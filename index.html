@@ -1,0 +1,512 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<!-- © Rehman F Malik – Judges Locator. All rights reserved. -->
+<title>Judges Locator</title>
+<meta name="description" content="Find any Lahore judge, court block and floor instantly. Works offline.">
+<meta property="og:title" content="Judges Locator – Lahore"><meta property="og:description" content="Find any Lahore judge, court block and floor instantly. Works offline. Created by Rehman F Malik."><meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%230f2747'/%3E%3Cpath d='M32 10v40M18 50h28M10 22h44' stroke='%23c9a227' stroke-width='4' fill='none'/%3E%3C/svg%3E">
+<link rel="manifest" href="manifest.webmanifest"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes">
+<meta name="theme-color" content="#0f2747">
+<style>
+:root{--bg:#f3f5f9;--cd:#fff;--tx:#14213d;--mu:#5b6678;--bd:#dde3ee;--nv:#0f2747;--gd:#c9a227;--tl:#0e8f8a}
+html.dark{--bg:#0b1220;--cd:#151f33;--tx:#e8edf7;--mu:#9aa8c2;--bd:#26344f}
+*{box-sizing:border-box}html{font-size:16px}
+body{margin:0;background:var(--bg);color:var(--tx);font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;line-height:1.4}
+header{background:linear-gradient(135deg,#0f2747,#16406b 60%,#0e8f8a);color:#fff;padding:14px 14px 10px;border-bottom:4px solid var(--gd)}
+.top{display:flex;align-items:center;gap:10px;max-width:980px;margin:auto}
+.top svg{width:42px;height:42px;flex:none}
+h1{font-size:1.25rem;margin:0}.sub{font-size:.78rem;opacity:.85}
+.tools{margin-left:auto;display:flex;gap:6px}
+.tools button{background:#ffffff22;color:#fff;border:1px solid #ffffff55;border-radius:10px;min-width:40px;height:40px;font-weight:700;cursor:pointer}
+.stats{display:flex;gap:8px;max-width:980px;margin:10px auto 0}
+.stats div{flex:1;background:#ffffff1c;border-radius:12px;padding:6px 8px;text-align:center;font-size:.72rem}
+.stats b{display:block;font-size:1.2rem;color:var(--gd)}
+.sbar{position:sticky;top:0;z-index:5;background:var(--bg);padding:10px 12px 6px;box-shadow:0 4px 8px #0001}
+.in{max-width:980px;margin:auto}
+.sw{position:relative}
+#q{width:100%;font-size:1.15rem;padding:14px 46px 14px 16px;border:2px solid var(--tl);border-radius:16px;background:var(--cd);color:var(--tx);outline:none}
+#q:focus{border-color:var(--gd);box-shadow:0 0 0 4px #c9a22744}
+#x{position:absolute;right:8px;top:8px;width:38px;height:38px;border:0;border-radius:50%;background:var(--bd);color:var(--tx);font-size:1.1rem;cursor:pointer;display:none}
+.chips{display:flex;gap:7px;overflow-x:auto;padding:9px 0 3px;scrollbar-width:none}
+.chip{flex:none;border:2px solid var(--c,var(--nv));color:var(--c,var(--nv));background:var(--cd);border-radius:20px;padding:7px 13px;font-weight:600;font-size:.85rem;cursor:pointer}
+.chip.on{background:var(--c,var(--nv));color:#fff}
+html.dark .chip{color:var(--tx)}html.dark .chip.on{color:#fff}
+.row{display:flex;align-items:center;gap:8px;margin-top:6px;font-size:.85rem;color:var(--mu)}
+select{padding:7px;border-radius:10px;border:1px solid var(--bd);background:var(--cd);color:var(--tx);font-size:.85rem}
+.row button{margin-left:auto;border:1px solid var(--bd);background:var(--cd);color:var(--tx);border-radius:10px;padding:7px 12px;cursor:pointer}
+main{max-width:980px;margin:10px auto;padding:0 12px 20px;display:grid;gap:10px;grid-template-columns:repeat(auto-fill,minmax(min(100%,430px),1fr))}
+.c{background:var(--cd);border-radius:16px;border:1px solid var(--bd);border-left:7px solid var(--k);padding:12px 14px;box-shadow:0 2px 8px #0f274712;cursor:pointer}
+.c .h{display:flex;justify-content:space-between;gap:8px;align-items:flex-start}
+.n{font-size:1.12rem;font-weight:700}
+mark{background:#ffe27a;color:#111;border-radius:3px;padding:0 1px}
+.b{flex:none;background:var(--k);color:#fff;border-radius:12px;padding:3px 10px;font-size:.72rem;font-weight:700}
+.w{margin:4px 0 2px;font-weight:600;color:var(--k)}
+html.dark .w{color:var(--tx)}
+.l{font-size:.85rem;color:var(--mu)}
+.d{display:none;margin-top:10px;padding-top:10px;border-top:1px dashed var(--bd);font-size:.9rem}
+.c.open .d{display:block;animation:o .2s}@keyframes o{from{opacity:0;transform:translateY(-4px)}}
+.d p{margin:3px 0}.d span{color:var(--mu)}
+.act{display:flex;gap:7px;margin-top:10px;flex-wrap:wrap}
+.act button{flex:1;min-height:42px;border:0;border-radius:11px;background:var(--nv);color:#fff;font-weight:600;cursor:pointer;min-width:90px}
+.act button.wa{background:#1fa855}.act button.st.on{background:var(--gd);color:#111}
+.none{grid-column:1/-1;text-align:center;padding:40px 10px;color:var(--mu)}
+footer{text-align:center;padding:14px;font-size:.8rem;color:var(--mu);border-top:1px solid var(--bd)}
+footer b{color:var(--tx)}footer a{color:var(--tl);cursor:pointer;text-decoration:underline}
+dialog{border:0;border-radius:18px;max-width:440px;width:92%;background:var(--cd);color:var(--tx);padding:20px}
+dialog::backdrop{background:#000a}
+button:focus-visible,.chip:focus-visible,.c:focus-visible{outline:3px solid var(--gd)}
+@media print{header .tools,.sbar,.act,footer a{display:none}.d{display:block!important}.c{break-inside:avoid;box-shadow:none}body{background:#fff;color:#000}main{display:block}.c{margin-bottom:6px}}
+.bis{font-family:"Amiri","Noto Naskh Arabic","Scheherazade New","Traditional Arabic",serif;font-size:1.6rem;text-align:center;color:var(--gd);direction:rtl;margin-bottom:6px}
+nav{display:flex;max-width:980px;margin:10px auto 0;gap:6px}
+nav button{flex:1;padding:11px 4px;border:0;border-radius:12px;background:#ffffff22;color:#fff;font-weight:700;font-size:.9rem;cursor:pointer}
+nav button.on{background:var(--gd);color:#111}
+.v{display:none}.v.on{display:block}
+#bl{max-width:980px;margin:auto;padding:10px 12px}
+.g{background:var(--cd);border:1px solid var(--bd);border-radius:14px;margin-bottom:10px;overflow:hidden}
+.g summary{padding:14px;font-weight:700;cursor:pointer}
+.g summary small,.rw small{color:var(--mu);font-weight:400;display:block}
+.g h4{margin:0;padding:6px 14px;background:var(--nv);color:#fff;font-size:.85rem}
+.rw{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:9px 14px;border-left:6px solid var(--k);border-bottom:1px solid var(--bd);cursor:pointer}
+.rw button{border:0;background:var(--gd);border-radius:10px;min-width:42px;height:42px;font-size:1.1rem;cursor:pointer}
+#nv{max-width:980px;margin:auto;padding:10px 12px}
+#nv .row button{margin:0}
+#nl{display:grid;gap:10px;margin-top:10px}
+#nd{max-width:520px;width:96%;max-height:94vh;overflow:auto}
+#nd label{display:block;font-size:.85rem;color:var(--mu);margin-top:9px}
+#nd input,#nd textarea{width:100%;font:inherit;padding:10px;border:1px solid var(--bd);border-radius:10px;background:var(--bg);color:var(--tx);margin-top:3px}
+#nd summary{margin-top:10px;font-weight:600;cursor:pointer}
+.two{display:flex;gap:8px}.two label{flex:1}
+.nt{white-space:pre-wrap;margin:6px 0}
+.th{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}.th img{height:70px;border-radius:8px}.th span{background:var(--bg);border:1px solid var(--bd);border-radius:8px;padding:5px 9px;font-size:.8rem}
+.th span i{font-style:normal;margin-left:6px;cursor:pointer;color:#dc2626;font-weight:700}
+#ts{position:fixed;left:8px;right:8px;bottom:8px;z-index:99;display:grid;gap:6px}
+#ts div{background:var(--nv);color:#fff;border-left:6px solid var(--gd);padding:12px;border-radius:12px;display:flex;justify-content:space-between;gap:8px;align-items:center}
+#ts button{background:var(--gd);border:0;border-radius:8px;padding:6px 12px;font-weight:700}
+#pa{display:none}
+@media print{nav{display:none}body.pn>*:not(#pa){display:none!important}body.pn #pa{display:block;color:#000}}
+</style></head><body>
+<header><div class="bis">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</div><div class="top">
+<svg viewBox="0 0 64 64" fill="none" stroke="#c9a227" stroke-width="3" stroke-linecap="round"><path d="M32 8v44M18 52h28M10 20h44"/><path d="M10 20 2 38h16zM54 20l-8 18h16z"/><path d="M2 38a8 6 0 0 0 16 0M46 38a8 6 0 0 0 16 0"/><circle cx="32" cy="8" r="3" fill="#c9a227"/></svg>
+<div><h1>Lahore Judges Locator</h1><div class="sub">Judges Seating Directory · Works offline</div></div>
+<div class="tools"><button id="dk" title="Dark mode" aria-label="Dark mode">🌙</button><button id="fm" aria-label="Smaller text">A-</button><button id="fp" aria-label="Larger text">A+</button></div></div>
+<div class="stats"><div><b id="s1"></b>Judges</div><div><b id="s2"></b>Buildings</div><div><b>4</b>Areas</div><div><b>08-12-26</b>Updated</div></div><nav><button data-v="1" class="on">Search</button><button data-v="2">Buildings</button><button data-v="3">My Notes</button></nav></header>
+<section class="v on" id="v1"><div class="sbar"><div class="in">
+<div class="sw"><input id="q" type="search" autocomplete="off" autofocus placeholder="Type judge name, court, work…" aria-label="Search"><button id="x" aria-label="Clear">✕</button></div>
+<div class="chips" id="ch"></div>
+<div class="row"><select id="lk" aria-label="Area"><option value="">All areas</option><option value="H">Headquarters</option><option value="D">District Courts</option><option value="C">Cantt</option><option value="M">Model Town</option></select><span id="cnt"></span><button id="pr">Print list</button></div>
+</div></div>
+<main id="r"></main></section>
+<section class="v" id="v2"><div id="bl"></div></section>
+<section class="v" id="v3"><div id="nv"><div class="row"><button class="chip on" id="nn" style="--c:#0e8f8a">＋ New note</button><span id="sg"></span></div><p class="l">Notes stay private on this phone. Add case name, dates, Ahlmad details, photos or documents, then print or set a reminder.</p><div id="nl"></div></div></section>
+<div id="ts"></div><div id="pa"></div>
+<footer>Verify with the court notification before relying on this information. Data as on 08-12-2026.<br><b>Created by Rehman F Malik</b> · <a id="ab">About</a><br><a href="https://www.linkedin.com/in/rehmanfmalik" target="_blank" rel="noopener">LinkedIn: www.linkedin.com/in/rehmanfmalik</a></footer>
+<dialog id="wd" style="text-align:center"><div class="bis" style="font-size:2rem">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</div><h2 style="margin:0 0 8px">Assalam-o-Alaikum, Welcome!</h2><p>Judges Locator helps you find any Lahore judge, court block and floor in seconds, even without internet. Search by name, browse building by building, and keep your own case notes and reminders.</p><p>May Allah make your work easy.</p><p><b>Created by Rehman F Malik</b></p><button class="chip on" id="wk">Start</button></dialog>
+<dialog id="nd"><h2 style="margin-top:0" id="nt">Note</h2>
+<label>Judge<input id="nj" list="jl" placeholder="Type judge name and pick" autocomplete="off"></label><datalist id="jl"></datalist>
+<label>Case name / number<input id="nc"></label>
+<div class="two"><label>Previous date<input type="date" id="np"></label><label>Next date<input type="date" id="nx"></label></div>
+<label>Notes<textarea id="ntx" rows="5" placeholder="Write anything important…"></textarea></label>
+<details><summary>Court details (optional)</summary><label>Ahlmad name<input id="na"></label><label>Contact number<input id="nph" type="tel"></label><label>Other details<textarea id="no" rows="2"></textarea></label></details>
+<label>Add pictures / documents<input id="nf" type="file" multiple accept="image/*,.pdf,.doc,.docx,.xls,.xlsx,.txt"></label><div class="th" id="nfl"></div>
+<label>Reminder (Pakistan time)<input type="datetime-local" id="nr"></label>
+<p class="l">Alerts pop up while this page is open. For a sure alarm, use "Add to calendar" on the saved note.</p>
+<p id="ne" style="color:#dc2626;margin:4px 0"></p>
+<div class="act"><button id="ns">Save note</button><button id="nz" style="background:#64748b">Cancel</button></div></dialog>
+<dialog id="dl"><h2 style="margin-top:0">About</h2><p>Lahore Judges Locator: search any judge and see work, court block and floor. Data: Judges Seating Directory, Office of the District &amp; Sessions Judge, Lahore, as on 08-12-2026.</p><p>Tips: type any part of a name, work or building (e.g. "narcotics", "masjid"). Tap a card for details. Star judges to keep them in Favourites.</p><p><b>Created by Rehman F Malik</b></p><button class="chip" onclick="dl.close()">Close</button></dialog>
+<script>
+const RAW=`@H|Cooperative Building|Ground Floor
+1|73|Ms. Nazia Ali|Civil Executing Courts|C-I
+2|626|Ms. Sobia Bashir|Civil Executing Courts|C-I
+3|208|Mr. Ejaz Ahmad Imtiaz|Govt|C-I|T.J
+4|368|Mr. Azeem Butt|Civil|C-I|T.J
+5|729|Mr. Adeel Ahmad Cheema|Family|C-I
+@First Floor
+6|302|Mr. Qamar Zaman Tarar|Commercial|C-I|T.J
+7|560|Mr. Rizwan Ali|Govt|C-I|A.J
+8|921|Mr. Muhammad Noman Yasin|Family|C-II
+9|840|Mr. Waqas Arshad|Nadra|C-I|A.J
+10|336|Ms. Abida Zafar|Civil|C-I|T.J
+@Second Floor
+11|365|Ms. Madeha Noureen|Model-2|C-I
+12|544|Ms. Humera Nawaz Khan|Civil|C-I|T.J
+13|239|Mr. Muhammad Waseem|Model-1|C-I
+14|425|Mr. Muhammad Qaiser Jamil|Civil|C-I|T.J
+15|902|Mr. Muhammad Jawwad|Civil|C-I|A.J
+@Third Floor
+16|722|Mr. Mushtaq Ahmad|Guardian|C-I
+17|680|Mr. Ahsan Safdar|DHA|C-I|T.J
+18|912|Ms. Sofia Ashraf|Family|C-II
+19|14|Mr. Akhtar Ali|Civil|C-I|A.J
+20|77|Mr. M. Masood Asghar|Commercial|C-I|A.J
+21|936|Ms. Anum Akram|Family|C-II
+22|494|Ms. Shagufta Jabeen|LDA|C-I|T.J
+@Fourth Floor
+23|824|Mr. Mian M. Naeem Sarwar|Guardian-VI|C-I
+24|108|Mr. M. Adeel Anwar|Wapda|C-I|T.J
+25|505|Mr. Faisal Majeed|Civil|C-I|A.J
+26|604|Mr. Sardar Kamal Uddin Afzal|Model-4|C-I
+27|19|Mr. Fiaz-ur-Rehman|Civil|C-I|T.J
+@Fifth Floor
+28|8|Mr. Imtiaz Hussain|Civil/ WASA|C-I|T.J
+29|523|Ms. Amna Asif Butt|Guardian-III|C-I
+30|917|Mr. Ali Naqi Tipu|Family|C-II
+31|29|Mr. Muhammad Zaigham|Civil|C-I|A.J
+32|542|Mr. Anees Ahmad|Family|C-I
+33|575|Mr. Haq Nawaz|Civil|C-I|T.J
+34|746|Mr. Shaukat Ali|Wapda|C-I|A.J
+@H|New Cooperative Building – Guardian Block|First Floor
+35|181|Mr. Muhammad Amtiaz Bajwa|Model-3|C-I
+36|84|Mr. M. Kashif Usman Shabbir|Family Division|SCJ
+37|130|Mr. Tajmal Hussain|Guardian-IV|C-I
+@Second Floor
+38|653|Mr. Muhammad Shoiab Sarfraz|Guardian|C-I
+39|503|Mr. Malik Muhammad Usman|LDA|C-I|A.J
+40|410|Mr. Arslan Bin Aslam|Rent|C-I
+41|872|Ms. Sumaira Jabbar|Civil|C-I|T.J
+42|862|Syed Naveed Muzaffar Hamdani|Guardian-II|C-I
+43|730|Mr. Muhammad Naeem Ali|Civil|C-I|A.J
+@H|Masjid Block|Ground Floor
+44|50|Mr. Mubarak Ali|Civil|C-I|T.J
+45|841|Mr. Rana Muhammad Abbas|Wapda|C-I|A.J
+@First Floor
+46|410|Mr. M. Amer Nazir Awan|Rent Appeal|AD&SJ
+47|421|Mr. Javed Iqbal|Civil Suit (Admin)|AD&SJ
+48|32|Mr. Muhammad Jamshaid|Govt|C-I|T.J
+49|688|Mr. Muhammad Usman|Govt|C-I|A.J
+50|655|Mr. Muhammad Awais|Civil|C-I|A.J
+51|155|Mr. Muhammad Afzal|Civil|C-I|A.J
+52|858|Mr. Faisal Mahmood|Civil|C-I|T.J
+53|720|Mr. Saim Raza Shah|Family|C-I
+54|458|Mr. Yasir Hafeez|Family|C-I
+55|600|Mr. Jabran Aizad|Rent Executing Court|C-I
+56|177|Mr. Ahsin Raza|Govt|C-I|T.J
+57|383|Ms. Saiqa Younas|Civil|C-I|T.J
+58|238|Mr. Ali Akbar|Rent|C-I
+@Second Floor
+59|387|Mr. Intikhab Alam|Electricity/Sui Gas|AD&SJ
+60|433|Ms. Noreen Anjum|Electricity/Sui Gas|AD&SJ
+61|28|Mr. Abdul Sattar|Govt|C-I|T.J
+62|514|Mr. Rafaqat Sultan|Wapda|C-I|A.J
+63|1001|Mr. Zahid Bashir|Family|C-III
+64|605|Mr. Muhammad Adil Riaz|Civil|C-I|T.J
+65|360|Mr. Malik Muhammad Rustam Ali|Civil|C-I|T.J
+66|931|Ms. Syeda Bano Bukhari|Family|C-II
+67|320|Ms. Fouzia Rizwan|DHA|C-I|A.J
+68|752|Ms. Saira Irum|Civil|C-I|A.J
+69|968|Ms. Noshaba Mushtaq|Family|C-III
+70|967|Ms. Ansa Yousaf|Family|C-III
+71|116|Mr. Kamran Younis|LDA|C-I|A.J
+@Third Floor
+72|866|Ms. Myra Hassan|Wapda|C-I|A.J
+73|336|Mr. Falak Sher Jasra|Crl. Appeal/Revision|AD&SJ
+74|445|Mr. Muhammad Basit Jamil|Electricity/Sui Gas|AD&SJ
+75|125|Mr. Baber Hussain|Family Appeal|AD&SJ
+76|601|Mr. Asjad Ali|Civil Executing Courts|C-I
+77|683|Mr. Asif Bashir|Wapda|C-I|A.J
+78|537|Mr. Sajid Yaqub|Civil/ WASA|C-I|A.J
+79|847|Mr. Nawaz Ashraf|LDA|C-I|A.J
+80|823|Mr. Sami Ullah|Wapda|C-I|T.J
+@H|Senior Civil Judge Block|Ground Floor
+81|26|Mr. Muhammad Saeed (SCJ Civil Division)|Civil Division|SCJ
+@First Floor
+82|398|Mr. Nadeem Yousaf|Civil Suit (Trial)|AD&SJ
+83|63|Mr. Muhammad Abdul Jabbar|Anti-Rape Act|AD&SJ
+84|243|Mr. M. Imran Haroon|Govt|C-I|A.J
+85|779|Ms. Faiza Ashfaq|Civil|C-I|T.J
+86|19|Mr. Muhammad Shahbaz|JSC & MOC|SCJ
+87|126|Mr. Asim Hafeez|DHA|C-I|A.J
+88|933|Ms. Asma Saeed|Family|C-II
+89|346|Mr. Muhammad Hanif|Family|C-I
+90|808|Mr. Shehzad Ali|Nadra|C-I|T.J
+@Second Floor
+91|361|Mr. Saqib Farooq|Family Appeal|AD&SJ
+92|241|Mr. Saeed Barkat|Govt|C-I|T.J
+93|380|Mr. Muhammad Aslam|Civil Appeal|AD&SJ
+94|357|Mr. Nasir Mahmood Sial|Family Appeal|AD&SJ
+95|659|Ms. Saba Razzaq|Civil|C-I|T.J
+96|7|Mr. Ch. Nasir Mahmood|Civil|C-I|A.J
+97|612|Mr. Shujaat Riaz|Govt|C-I|A.J
+98|908|Mr. Hafiz Muhammad Ahsin|Wapda|C-I|A.J
+99|540|Mr. Shamroze Iftikhar|Civil|C-I|T.J
+100|64|Mr. Sardar Naveed Ahmad|Govt|C-I|T.J
+101|942|Ms. Yumna Kamran|Family|C-II
+@H|District & Sessions Court – Sessions Block|District & Sessions Judge
+102|42|Mr. Tariq Khurshid Khawaja|Sessions Block|D&SJ
+@Ground Floor – Front Side
+103|167|Mr. Javed Iqbal Ranjha|MCTC/Murder|AD&SJ
+104|86|Mr. Shabraiz Akhtar Raja|Murder|AD&SJ
+105|151|Ms. Shahzadi Najaf|Murder|AD&SJ
+106|243|Mr. Shahid Munir|Murder|AD&SJ
+107|129|Mr. Faiz-ul-Hassan|Murder|AD&SJ
+108|214|Mr. Saif Ullah|Murder|AD&SJ
+@Ground Floor – Back Side
+109|103|Mr. Muhammad Furqan Ahmad|MCTC/Other Sessions|AD&SJ
+110|399|Mr. Afzaal Ahmed Saqib|Murder|AD&SJ
+111|225|Mr. Javaid Ashraf|Model Civil Appellate Court|AD&SJ
+112|64|Mr. Zafar Ullah Khan|MCTC/Murder|AD&SJ
+113|138|Ms. Adeela Altaf Alyana|LDA/DHA/Railway Civil Appeals|AD&SJ
+114|80|Mr. Nisar Ahmad|PECA/FIA/Anti-Rape Cases|AD&SJ
+@First Floor – Front Side (one vacant "Khali" Narcotics court)
+115|149|Mr. Ghulam Mustafa|Narcotics Cases|AD&SJ
+116|224|Mr. Sarfraz Ahmad|Narcotics Cases|AD&SJ
+117|145|Mr. Muhammad Saeed (AD&SJ)|Overseas Pakistani Cases|AD&SJ
+118|204|Choudhry Inam Elahi|22-A/22-B|AD&SJ
+119|4|Mr. Rafaqat Ali Gondal|Anti-Rape Act|AD&SJ
+120|415|Ms. Saima Qureshi|Narcotics Cases|AD&SJ
+@First Floor – Back Side (one vacant "Khali" Narcotics court)
+121|307|Mr. Khalid Iqbal Khan|Crl. Appeal/Revision|AD&SJ
+122|78|Ms. Aysha Khalid|Civil Revision|AD&SJ
+123|328|Mr. Amer Sharif Dogar|22-A/22-B|AD&SJ
+124|251|Mr. Tahir Khalil|Narcotics Cases|AD&SJ
+125|108|Mr. Mustahsan Ahmad Minhas|22-A/22-B|AD&SJ
+126||Mr. Zafar Yab Anwar|Anti-Rape Act|AD&SJ
+@Second Floor – Front Side
+127|183|Mr. Nadeem Hussain|Narcotics Cases|AD&SJ
+128|116|Mr. Majid Karim Farooq|22-A/22-B|AD&SJ
+129|208|Mr. Muhammad Sohail Anjum|Commercial Cases Appellate Court|AD&SJ
+130|249|Mr. Sabir Sultan|Narcotics Cases|AD&SJ
+131|176|Mr. Noor Muhammad Bismal|Narcotics Cases|AD&SJ
+132|241|Mr. Abdul Quddoos|Civil Suit (Trial)|AD&SJ
+@Second Floor – Back Side
+133|231|Mr. Muhammad Nadeem|Narcotics Cases|AD&SJ
+134|245|Mr. Zahid Hussain Shah|Narcotics Cases|AD&SJ
+135|293|Ms. Ayesha Rasheed|22-A/22-B|AD&SJ
+136|137|Mr. Akhtar Hussain Kalyar|Narcotics Cases|AD&SJ
+137|202|Malik Muhammad Latif|22-A/22-B|AD&SJ
+138|67|Mr. Hasnain Raza|LDA/DHA/Railway Civil Appeals|AD&SJ
+@H|New Judicial Complex / Phase II Session|Ground Floor
+139|706|Mr. Muzzamal Hussain|Civil|C-I|A.J
+140|667|Mr. Muhammad Mustafa|Family|C-I
+141|369|Mr. Abid Hussain|Nadra|C-I|T.J
+142|802|Mr. Mehmood Alam|DHA|C-I|T.J
+143|712|Mr. Hassan Mahmood|Civil|C-I|T.J
+144|925|Mr. Ehsan Ullah Yousaf|Family|C-II
+145|394|Mr. Mudassar Hussain|Civil Revision|AD&SJ
+146|390|Ms. Abida Rafique|Electricity/Sui Gas|AD&SJ
+147|268|Mr. Muhammad Yousaf|Civil Suit (Admin)|AD&SJ
+148|11|Ms. Kaneez Faiza Bhatti|Anti-Rape Act|AD&SJ
+149|188|Mr. Imran Javed Gill|Narcotics Cases|AD&SJ
+150|185|Malik Noor Khan|Electricity/Sui Gas|AD&SJ
+151|223|Mr. Shahid Sadiq|Civil Appeal|AD&SJ
+@First Floor
+152|377|Mr. Muhammad Azhar Faried|Govt|C-I|A.J
+153|551|Mr. Zahid Qayyum|LDA|C-I|T.J
+154|970|Mr. Ahmed Hussain|Family|C-III
+155|948|Mr. Hamza Javaid|Family|C-II
+156|190|Ms. Natasha Naseem Sipra|Consumer Cases Court|AD&SJ
+157|296|Mr. Mazhar Abbas|Civil Revision|AD&SJ
+158|291|Mr. Yalmaz Ghani|Civil Suit (Trial)|AD&SJ
+159|226|Mr. Ejaz Ahmad|Overseas Pakistani Cases|AD&SJ
+160|324|Mr. Muhammad Sajjad Qasim|Electricity/Sui Gas|AD&SJ
+161|160|Mr. Saif Ullah Sohal|Property Tribunal|AD&SJ
+162|446|Ms. Maria Zaman|Civil Appeal|AD&SJ
+163|386|Mr. Abdul Ghaffar|Other Sessions/Utility Court|AD&SJ
+@Second Floor
+164|564|Mr. Rana Asif Mustafa|Govt|C-I|T.J
+165|418|Mr. Malik Mukhtar Akbar|Civil|C-I|A.J
+166|700|Ms. Saba Shaheen|Family|C-I
+167|705|Mr. Ehsan Ullah|Govt|C-I|A.J
+168|220|Mr. Hammad Ahmed Qureshi|Child Court|AD&SJ
+169|280|Mr. Saad Salman Khan|Other Sessions/Utility Court|AD&SJ
+170|119|Mr. Shams Hussnain Khan Sial|Civil Suit (Trial)|AD&SJ
+171|186|Mr. Nazir Ahmad|Civil Appeal|AD&SJ
+172|82|Mr. Muhammad Ramzan|Civil Appeal|AD&SJ
+173|287|Mr. Iqtidar Ali|22-A/22-B|AD&SJ
+174|439|Mr. Muhammad Asim Shahzad|Civil Appeal|AD&SJ
+175|371|Mr. Salman Tariq|Rent Appeal|AD&SJ
+@H|Family / Guardian (Evening) Court|Evening Court
+176|513|Ms. Shahla Rashid|Family|C-I
+@H|ADR Centre|ADR Centre
+177|874|Mr. Muhammad Bilal Khan|Mediator|C-I
+178|10|Mr. Fahad Khan Sarwar|Mediator|C-I
+179|391|Mr. Shainshah Raza Kamal|Mediator|AD&SJ
+@D|District Courts|Ground Floor
+180|10|Mr. Fahad Khan Sarwar
+181|112|Ch. Ishtiaq Ahmad Khan
+182|542|Mr. Anees Ahmad
+183|737|Mr. Muhammad Noor Ulah
+184|872|Ms. Sumaira Jabbar
+@First Floor
+185||Mr. Shafqat Abbas
+186||Ms. Bushra Anwar
+187|862|Mr. Naveed Muzaffar Hamdani
+188|858|Mr. Faisal Mahmood
+189||Mr. Muhammad Kashif Pasha
+190|414|Mr. Hamid ul Rahman Nasir
+191|456|Mr. Zamir Hussain Shah
+192|464|Rana Shaher Yar
+193||Mr. Rehan Ul Hasan
+194||Mr. Usaid Ur Rehman
+195|107|Mr. Muhammad Naeem
+196|82|Mr. Muhammad Ramzan|Sessions|AD&SJ
+197|618|Mr. Waseem Abbas
+198|749|Ms. Nosheen Tariq
+@C|Cantt Courts – Judges Gate Building|Ground Floor
+199||Mr. Ghulam Shabbir Cheema
+200|445|Mr. Zahid Abbas Ghauri
+201|795|Mr. Saeed Ahmad
+@First Floor
+202|888|Ms. Iram Yousaf
+203|450|Mr. Muhammad Muzammal Ahmad
+@C|Cantt Courts – Old Building|Ground Floor
+204|319|Ms. Rabia Riaz
+205|572|Mr. Muhammad Tayyab Khan
+206||Ms. Mahjabeen
+@First Floor
+207|226|Mr. Ejaz Ahmad|Sessions|AD&SJ
+208|760|Mr. Sohail Rafiq
+@C|Cantt Courts – Senior Block|Ground Floor
+209|798|Mr. Imtiaz Ahmad Bajwa
+210|820|Mr. Ali Akbar
+211|183|Mr. Azhar Mehmood
+@First Floor
+212|777|Mr. Naeem Bakhsh
+213||Mr. Ghulam Shabir Sial
+214|484|Ms. Sobia Shahnawaz
+215|900|Mr. Shahbaz Akram
+@M|Tehsil Model Town Courts Lahore|Ground Floor
+216|463|Mr. Naiman Nasir|Civil (Model Town)|C-I|T.J
+217|676|Mr. Afzal Baig|Family/Guardian|C-I
+@First Floor
+218|470|Mr. Muhammad Wasim Ahmad|Model-3|C-I
+219|567|Mr. Naveed Iqbal Tarar|Civil (Model Town)|C-I|T.J
+220|848|Ms. Habiba Younas|Civil (Model Town)|C-I|A.J
+221|486|Mr. Saif Ullah (Model Town)|Family/Guardian|C-I
+@Second Floor
+222|137|Mr. Saeed Akhtar|Rent / Civil Executing Court|C-I
+223|21|Mr. Abid Mehar|Model-1|C-I
+224|74|Ms. Mehr un Nisa|Civil (Model Town)|C-I|A.J
+225|61|Mr. Zaman Ali Ranjha|Civil (Model Town)|C-I|T.J
+@Third Floor
+226|754|Mr. Azhar Ali|Civil/ DHA|C-I|A.J
+227|36|Mr. Asif Iqbal|Family/Guardian|C-I
+228|585|Mr. Muhammad Babar Javed|Civil/ DHA|C-I|T.J
+@M|Judicial Magistrate Block|Ground Floor
+229||Ms. Mehr-un-Nisa
+230|880|Mr. Yousaf Saleem
+@First Floor
+231|555|Mr. Abdul Hafeez
+232||Mr. Asif Tahir
+233|744|Mr. Hassan Sarfraz
+234|806|Mr. Zaib Shahzad Cheema
+@Second Floor
+235|470|Mr. Muhammad Wasim Ahmad
+236|648|Mr. Muhammad Afzaal
+237||Mr. Muhammad Hussain
+238|329|Ms. Saima Asif|Civil (Model Town)|C-I|A.J
+239|11|Mr. Rehan Sibtain|Model-2|C-I
+@M|Judicial Magistrate – Old Building|Ground Floor
+240||Mr. Azhar Humayun Khan
+@First Floor
+241|399|Syed Arshad Hussain
+242|529|Mr. Ahmed Saeed Saim
+243|703|Mr. Qaiser Riaz`;
+const $=i=>document.getElementById(i),LN={H:"Headquarters",D:"District Courts",C:"Cantt",M:"Model Town"},
+CC={Sessions:"#1e3a8a",Civil:"#15803d",Family:"#7e22ce",Magistrate:"#ea580c",Special:"#dc2626",ADR:"#0e8f8a"},
+E=s=>s.replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const NZ=(s,q)=>s.toLowerCase().replace(/[^a-z0-9 ]/g," ").replace(/\b(mr|ms|mrs|dr|ch)\b/g," ")
+.replace(q?/\bm[ou]h?[ao]?m+[ae]d\b|\bmohd\b/g:/\bm[ou]h?[ao]?m+[ae]d\b|\bmohd\b|\bm\b/g,"muhammad").replace(/\bra[hh]man\b/g,"rehman").replace(/\bahm[ae]d\b/g,"ahmad")
+.replace(/(.)\1+/g,"$1").replace(/\s+/g," ").trim();
+const D=[];let loc,bld,fl;
+RAW.split("\n").forEach(l=>{if(l[0]=="@"){const p=l.slice(1).split("|");if(p.length>1){loc=p[0];bld=p[1]}fl=p[p.length-1];return}
+const p=l.split("|"),w=p[3]||"Criminal (Sec.30)",pw=p[4]||"C-I",j=p[5]||"";
+let c=pw=="D&SJ"||pw=="AD&SJ"?"Sessions":pw=="SCJ"?"Civil":/Family|Guardian/.test(w)?"Family":/Criminal/.test(w)?"Magistrate":/Mediator/.test(w)?"ADR":/Govt|Wapda|LDA|DHA|Nadra|Rent|Commercial/.test(w)?"Special":"Civil";
+const r={id:+p[0],sen:p[1],name:p[2],work:w,pw,j,loc,bld,fl,cat:c};
+r.nm=NZ(r.name).split(" ");r.ot=NZ([w,bld,fl,LN[loc],pw,j,c,r.id,r.sen].join(" ")).split(" ");D.push(r)});
+const lev=(a,b)=>{const m=[];for(let i=0;i<=a.length;i++){m[i]=[i];for(let k=1;k<=b.length;k++)m[i][k]=i?Math.min(m[i-1][k]+1,m[i][k-1]+1,m[i-1][k-1]+(a[i-1]!=b[k-1])):k}return m[a.length][b.length]};
+let st={q:"",cat:"All",lk:""},ST={};
+const sv=(k,v)=>{try{localStorage[k]=JSON.stringify(v)}catch(e){ST[k]=v}},ld=(k,d)=>{try{return JSON.parse(localStorage[k])||d}catch(e){return ST[k]||d}};
+let fav=ld("jl_f",[]),rec=ld("jl_r",[]);
+function score(r,qs){let t=0;for(const q of qs){let s=0;
+for(const x of r.nm){s=Math.max(s,x==q?100:x.startsWith(q)?60:x.includes(q)?30:0)}
+for(const x of r.ot){s=Math.max(s,x.startsWith(q)?15:x.includes(q)?8:0)}
+if(!s&&q.length>3)for(const x of r.nm)if(lev(q,x.slice(0,q.length))<=(q.length>6?2:1))s=10;
+if(!s)return 0;t+=s}return t}
+function list(){let qs=NZ(st.q,1).split(" ").filter(Boolean);if(!qs.length&&st.q.trim())qs=st.q.toLowerCase().match(/[a-z0-9]+/g)||[];let a=D.filter(r=>(!st.lk||r.loc==st.lk)&&(st.cat=="All"||(st.cat=="★ Favourites"?fav.includes(r.id):st.cat=="Recent"?rec.includes(r.id):r.cat==st.cat)));
+if(qs.length){a=a.map(r=>[score(r,qs),r]).filter(x=>x[0]).sort((x,y)=>y[0]-x[0]||x[1].id-y[1].id).map(x=>x[1])}
+else if(st.cat=="Recent")a.sort((x,y)=>rec.indexOf(x.id)-rec.indexOf(y.id));return a}
+function render(){const a=list(),re=(st.q.match(/[A-Za-z0-9]+/g)||[]).map(s=>s.replace(/[.*+?^${}()|[\]\\]/g,"\\$&"));
+const hi=s=>{s=E(s);return re.length?s.replace(new RegExp("("+re.join("|")+")","ig"),"<mark>$1</mark>"):s};
+$("cnt").textContent=a.length+(a.length==1?" judge":" judges")+" found";$("x").style.display=st.q?"block":"none";
+$("r").innerHTML=a.length?a.map(r=>`<article class="c" tabindex="0" data-i="${r.id}" style="--k:${CC[r.cat]}"><div class="h"><div class="n">${hi(r.name)}</div><span class="b">${r.cat}</span></div><div class="w">${E(r.work)} · ${r.pw}${r.j?" · "+r.j:""}</div><div class="l">${LN[r.loc]} · ${E(r.bld)} · ${E(r.fl)}</div><div class="d"><p><span>Area:</span> ${LN[r.loc]}</p><p><span>Building:</span> ${E(r.bld)}</p><p><span>Floor / side:</span> ${E(r.fl)}</p><p><span>Work:</span> ${E(r.work)}</p><p><span>Power:</span> ${r.pw}${r.j?" &nbsp;<span>Role:</span> "+(r.j=="A.J"?"Administrative Judge":"Trial Judge"):""}</p><p><span>Seniority No.:</span> ${r.sen||"Not available"} &nbsp;<span>Sr:</span> ${r.id}</p><div class="act"><button data-a="n">✎ Note</button><button data-a="c">Copy</button><button class="wa" data-a="w">WhatsApp</button><button class="st${fav.includes(r.id)?" on":""}" data-a="f">${fav.includes(r.id)?"★ Saved":"☆ Favourite"}</button></div></div></article>`).join(""):`<div class="none"><h3>No judge found</h3>Try fewer letters, another spelling, or part of the court name (e.g. "narcotics").</div>`}
+const tx=r=>`${r.name}\n${r.work} (${r.pw}${r.j?" "+r.j:""})\n${LN[r.loc]}, ${r.bld}, ${r.fl}\nSeniority No.: ${r.sen||"Not available"}\n— Lahore Judges Locator, Created by Rehman F Malik`;
+$("r").onclick=e=>{const c=e.target.closest(".c");if(!c)return;const r=D[c.dataset.i-1],b=e.target.closest("button");
+if(b){const a=b.dataset.a;if(a=="c"){(navigator.clipboard?navigator.clipboard.writeText(tx(r)):Promise.reject()).then(()=>b.textContent="Copied ✓").catch(()=>{const t=document.createElement("textarea");t.value=tx(r);document.body.append(t);t.select();document.execCommand("copy");t.remove();b.textContent="Copied ✓"})}
+else if(a=="n")nedit(null,r.id);else if(a=="w")open("https://wa.me/?text="+encodeURIComponent(tx(r)));
+else{fav=fav.includes(r.id)?fav.filter(x=>x!=r.id):[r.id,...fav];sv("jl_f",fav);b.classList.toggle("on");b.textContent=fav.includes(r.id)?"★ Saved":"☆ Favourite"}return}
+c.classList.toggle("open");if(c.classList.contains("open")){rec=[r.id,...rec.filter(x=>x!=r.id)].slice(0,15);sv("jl_r",rec)}};
+$("r").onkeydown=e=>{if(e.key=="Enter"&&e.target.classList.contains("c"))e.target.click()};
+$("ch").innerHTML=["All",...Object.keys(CC),"★ Favourites","Recent"].map(k=>`<button class="chip${k=="All"?" on":""}" style="--c:${CC[k]||"#0f2747"}">${k}</button>`).join("");
+$("ch").onclick=e=>{const b=e.target.closest(".chip");if(!b)return;st.cat=b.textContent;[...$("ch").children].forEach(x=>x.classList.toggle("on",x==b));render()};
+$("q").oninput=e=>{st.q=e.target.value;render()};$("x").onclick=()=>{$("q").value="";st.q="";render();$("q").focus()};
+$("lk").onchange=e=>{st.lk=e.target.value;render()};$("pr").onclick=()=>print();$("ab").onclick=()=>$("dl").showModal();
+let fs=ld("jl_s",16);const sz=n=>{fs=Math.max(13,Math.min(24,fs+n));document.documentElement.style.fontSize=fs+"px";sv("jl_s",fs)};sz(0);
+$("fm").onclick=()=>sz(-2);$("fp").onclick=()=>sz(2);
+const dk=()=>document.documentElement.classList.toggle("dark",ld("jl_d",false));dk();$("dk").onclick=()=>{sv("jl_d",!ld("jl_d",false));dk()};
+$("s1").textContent=D.length;$("s2").textContent=new Set(D.map(r=>r.loc+r.bld)).size;render();$("q").focus();
+
+/* ===== v2: buildings, notes, reminders ===== */
+const go=v=>{document.querySelectorAll(".v").forEach(x=>x.classList.toggle("on",x.id=="v"+v));document.querySelectorAll("nav button").forEach(b=>b.classList.toggle("on",b.dataset.v==v));if(v==3)nrender();scrollTo(0,0)};
+document.querySelector("nav").onclick=e=>{const b=e.target.closest("button");if(b)go(b.dataset.v)};
+(function(){const g=new Map();D.forEach(r=>{const k=r.loc+"|"+r.bld;if(!g.has(k))g.set(k,[]);g.get(k).push(r)});
+$("bl").innerHTML=[...g].map(([k,a])=>{let f="",h="";a.forEach(r=>{if(r.fl!=f){f=r.fl;h+=`<h4>${E(f)}</h4>`}h+=`<div class="rw" data-i="${r.id}" style="--k:${CC[r.cat]}"><div><b>${E(r.name)}</b><small>${E(r.work)} · ${r.pw}${r.j?" · "+r.j:""}</small></div><button data-a="n" aria-label="Add note">✎</button></div>`});
+return `<details class="g"><summary>${E(a[0].bld)}<small>${LN[a[0].loc]} · ${a.length} ${a.length==1?"judge":"judges"}</small></summary>${h}</details>`}).join("")})();
+$("bl").onclick=e=>{const w=e.target.closest(".rw");if(!w)return;const r=D[w.dataset.i-1];
+if(e.target.closest("button"))return nedit(null,r.id);
+st.q=r.name;st.cat="All";st.lk="";$("q").value=r.name;$("lk").value="";[...$("ch").children].forEach((x,i)=>x.classList.toggle("on",!i));go(1);render()};
+const fd=v=>v?new Date(v+"T00:00").toLocaleDateString("en-GB",{day:"numeric",month:"short",year:"numeric"}):"",
+pkt=t=>new Date(t).toLocaleString("en-GB",{timeZone:"Asia/Karachi",dateStyle:"medium",timeStyle:"short"})+" PKT";
+const nIDB=new Promise(ok=>{try{const q=indexedDB.open("jl_notes",1);q.onupgradeneeded=()=>q.result.createObjectStore("n",{keyPath:"id",autoIncrement:true});q.onsuccess=()=>ok(q.result);q.onerror=()=>ok(null)}catch(e){ok(null)}});
+const nTx=(m,f)=>nIDB.then(d=>new Promise((ok,no)=>{if(!d)return no("x");const t=d.transaction("n",m),r=f(t.objectStore("n"));t.oncomplete=()=>ok(r.result);t.onerror=()=>no(t.error)}));
+const nAll=()=>nTx("readonly",s=>s.getAll()),nPut=o=>nTx("readwrite",s=>s.put(o)),nDel=i=>nTx("readwrite",s=>s.delete(i));
+const toast=m=>{const d=document.createElement("div");d.innerHTML="<span></span><button>OK</button>";d.firstChild.textContent="⏰ "+m;d.lastChild.onclick=()=>d.remove();$("ts").append(d);try{navigator.vibrate&&navigator.vibrate([200,100,200])}catch(e){}};
+$("jl").innerHTML=D.map(r=>`<option value="${E(r.name)} (Sr ${r.id})">`).join("");
+let cur=null,urls=[];
+const stor=()=>{try{navigator.storage.estimate().then(e=>{const m=x=>Math.round(x/1048576);$("sg").textContent="Storage used: "+m(e.usage)+" MB"+(e.quota?" of "+m(e.quota)+" MB":"")})}catch(e){}};
+function nedit(n,jid){cur=n?{...n,files:[...(n.files||[])]}:{files:[]};$("ne").textContent="";
+const r=D[(n?n.jid:jid)-1];$("nt").textContent=n?"Edit note":"New note";
+$("nj").value=r?r.name+" (Sr "+r.id+")":"";$("nc").value=n?n.case:"";$("np").value=n?n.prev:"";$("nx").value=n?n.next:"";$("ntx").value=n?n.text:"";
+$("na").value=n?n.ah:"";$("nph").value=n?n.ph:"";$("no").value=n?n.ot:"";$("nf").value="";
+$("nr").value=n&&n.rt?new Date(n.rt+18000000).toISOString().slice(0,16):"";fl2();$("nd").showModal()}
+function fl2(){$("nfl").innerHTML=cur.files.map((f,i)=>`<span>${E(f.name)}<i data-i="${i}">✕</i></span>`).join("")}
+$("nfl").onclick=e=>{const i=e.target.closest("i");if(i){cur.files.splice(+i.dataset.i,1);fl2()}};
+async function pz(f){if(!/^image\//.test(f.type))return f;try{const b=await createImageBitmap(f),k=Math.min(1,1600/Math.max(b.width,b.height)),c=document.createElement("canvas");c.width=Math.round(b.width*k);c.height=Math.round(b.height*k);c.getContext("2d").drawImage(b,0,0,c.width,c.height);return await new Promise(r=>c.toBlob(x=>r(x||f),"image/jpeg",.82))}catch(e){return f}}
+$("nf").onchange=async e=>{for(const f of e.target.files){const b=await pz(f);cur.files.push({name:f.name,type:b.type||f.type,blob:b})}e.target.value="";fl2()};
+$("nn").onclick=()=>nedit(null,0);$("nz").onclick=()=>$("nd").close();
+$("ns").onclick=async()=>{const m=/\(Sr (\d+)\)\s*$/.exec($("nj").value);if(!m||!D[m[1]-1]){$("ne").textContent="Please pick a judge from the list.";return}
+const rv=$("nr").value,rt=rv?Date.parse(rv+(rv.length==16?":00":"")+"+05:00"):0;
+const n={...cur,jid:+m[1],case:$("nc").value.trim(),prev:$("np").value,next:$("nx").value,text:$("ntx").value,ah:$("na").value.trim(),ph:$("nph").value.trim(),ot:$("no").value.trim(),rt,fired:rt&&cur.rt==rt?!!cur.fired:false,ts:Date.now()};
+if(!n.id)delete n.id;
+try{navigator.storage&&navigator.storage.persist&&await navigator.storage.persist()}catch(e){}
+if(rt&&window.Notification&&Notification.permission=="default"){try{await Notification.requestPermission()}catch(e){}}
+try{await nPut(n)}catch(e){$("ne").textContent="Could not save. Storage may be full or blocked (private mode).";return}
+$("nd").close();nrender();chk()};
+async function nrender(){urls.forEach(u=>URL.revokeObjectURL(u));urls=[];stor();let a;
+try{a=await nAll()}catch(e){$("nl").innerHTML='<div class="none">Notes need browser storage, which is blocked here. Open this page in Chrome or Safari (not private mode).</div>';return}
+a.sort((x,y)=>y.ts-x.ts);
+$("nl").innerHTML=a.length?a.map(n=>{const r=D[n.jid-1];return `<article class="c" style="--k:${CC[r.cat]}" data-n="${n.id}"><div class="h"><div class="n">${E(r.name)}</div><span class="b">${r.cat}</span></div><div class="w">${E(n.case||"Case not named")}</div><div class="l">${E(r.work)} · ${E(r.bld)} · ${E(r.fl)}</div>`+
+(n.prev||n.next?`<p class="l">${n.prev?"Previous: "+fd(n.prev)+"  ":""}${n.next?"Next: "+fd(n.next):""}</p>`:"")+`<p class="nt">${E(n.text||"")}</p>`+
+(n.ah||n.ph||n.ot?`<p class="l">${n.ah?"Ahlmad: "+E(n.ah)+"  ":""}${n.ph?"Contact: "+E(n.ph)+"  ":""}${n.ot?"Other: "+E(n.ot):""}</p>`:"")+
+(n.rt?`<p class="l">⏰ ${pkt(n.rt)}${n.fired?" (alert shown)":""}</p>`:"")+
+`<div class="th">${(n.files||[]).map(f=>{if(/^image\//.test(f.type)){const u=URL.createObjectURL(f.blob);urls.push(u);return `<img src="${u}" alt="${E(f.name)}">`}const u=URL.createObjectURL(f.blob);urls.push(u);return `<span><a href="${u}" target="_blank" download="${E(f.name)}">${E(f.name)}</a></span>`}).join("")}</div>`+
+`<div class="act"><button data-a="e">Edit</button><button data-a="p">Print</button>${n.rt?'<button data-a="i">Add to calendar</button>':""}<button data-a="d" style="background:#dc2626">Delete</button></div></article>`}).join(""):'<div class="none">No notes yet. Tap "＋ New note" or the ✎ button on any judge.</div>'}
+$("nl").onclick=async e=>{const b=e.target.closest("button"),c=e.target.closest("[data-n]");if(!b||!c)return;const id=+c.dataset.n,n=(await nAll()).find(x=>x.id==id);if(!n)return;const a=b.dataset.a;
+if(a=="e")nedit(n);else if(a=="p")nprint(n);else if(a=="i")ics(n);else if(a=="d"&&confirm("Delete this note?")){await nDel(id);nrender()}};
+async function nprint(n){const r=D[n.jid-1],pu=[];
+$("pa").innerHTML=`<h2>Judges Locator – Case Note</h2><h3>${E(r.name)}</h3><p>${E(r.work)} (${r.pw}${r.j?" "+r.j:""}) · ${LN[r.loc]}, ${E(r.bld)}, ${E(r.fl)}</p><hr><p><b>Case:</b> ${E(n.case||"-")}</p><p><b>Previous date:</b> ${fd(n.prev)||"-"} &nbsp; <b>Next date:</b> ${fd(n.next)||"-"}</p>`+
+(n.ah||n.ph||n.ot?`<p><b>Ahlmad:</b> ${E(n.ah||"-")} &nbsp; <b>Contact:</b> ${E(n.ph||"-")}</p><p><b>Other:</b> ${E(n.ot||"-")}</p>`:"")+`<p style="white-space:pre-wrap">${E(n.text||"")}</p>`+
+(n.rt?`<p><b>Reminder:</b> ${pkt(n.rt)}</p>`:"")+(n.files||[]).map(f=>{if(/^image\//.test(f.type)){const u=URL.createObjectURL(f.blob);pu.push(u);return `<p><img src="${u}" style="max-width:100%;max-height:90vh"></p>`}return `<p>Attached document: ${E(f.name)}</p>`}).join("")+`<hr><small>Created with Judges Locator by Rehman F Malik</small>`;
+await Promise.all([...$("pa").querySelectorAll("img")].map(i=>i.complete?1:new Promise(k=>{i.onload=i.onerror=k})));
+document.body.classList.add("pn");const done=()=>{document.body.classList.remove("pn");pu.forEach(u=>URL.revokeObjectURL(u));$("pa").innerHTML=""};
+window.addEventListener("afterprint",done,{once:true});setTimeout(()=>print(),150)}
+function ics(n){const r=D[n.jid-1],z=t=>new Date(t).toISOString().replace(/[-:]/g,"").replace(/\.\d+/,""),x=t=>t.replace(/[\\,;]/g,"\\$&").replace(/\r?\n/g,"\\n");
+const L=["BEGIN:VCALENDAR","VERSION:2.0","PRODID:-//Judges Locator//EN","BEGIN:VEVENT","UID:jl-"+n.id+"-"+n.rt+"@judgeslocator","DTSTAMP:"+z(Date.now()),"DTSTART:"+z(n.rt),"DTEND:"+z(n.rt+1800000),"SUMMARY:"+x(r.name+" – "+(n.case||"Court note")),"DESCRIPTION:"+x(r.work+", "+r.bld+", "+r.fl+"\n"+(n.text||"")),"BEGIN:VALARM","ACTION:DISPLAY","DESCRIPTION:Reminder","TRIGGER:PT0M","END:VALARM","END:VEVENT","END:VCALENDAR"];
+const a=document.createElement("a"),u=URL.createObjectURL(new Blob([L.join("\r\n")],{type:"text/calendar"}));a.href=u;a.download="court-reminder.ics";document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),5000)}
+function chk(){nAll().then(a=>a.filter(n=>n.rt&&!n.fired&&n.rt<=Date.now()).forEach(n=>{const r=D[n.jid-1],m=r.name+" – "+(n.case||"Note")+(n.next?" (next date "+fd(n.next)+")":"");toast(m);
+try{if(window.Notification&&Notification.permission=="granted"){try{new Notification("Judges Locator reminder",{body:m,tag:"n"+n.id})}catch(e){navigator.serviceWorker&&navigator.serviceWorker.ready.then(g=>g.showNotification("Judges Locator reminder",{body:m,tag:"n"+n.id}))}}}catch(e){}
+n.fired=true;nPut(n).then(()=>{if(document.getElementById("v3").classList.contains("on"))nrender()})})).catch(()=>{})}
+setInterval(chk,15000);chk();
+if(!ld("jl_w",0))$("wd").showModal();$("wk").onclick=()=>{sv("jl_w",1);$("wd").close();$("q").focus()};
+if("serviceWorker" in navigator&&/^https?:/.test(location.protocol))navigator.serviceWorker.register("sw.js").catch(()=>{});
+</script></body></html>
