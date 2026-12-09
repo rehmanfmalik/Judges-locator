@@ -1,5 +1,5 @@
 # Judges Locator – Lahore
-Created by Rehman F Malik · https://www.linkedin.com/in/rehmanfmalik
+Created by Rehman F Malik ·
 
 Offline judge finder from the Judges Seating Directory (as on 08-12-2026).
 
